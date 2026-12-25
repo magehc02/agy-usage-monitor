@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data:; frame-src 'none'; object-src 'none'">
+  <title>Usage &amp; Context</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell" id="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="pulse-dot" id="status-dot" aria-hidden="true"></span>
+          <h1 class="title" id="ui-title">额度与上下文</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="pill-toggle" id="btn-lang" title="Switch language / 切换语言">EN</button>
+          <button type="button" class="icon-btn" id="btn-copy-quick" title="Copy summary snapshot" aria-label="Copy summary snapshot">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-1.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-refresh" title="Refresh now" aria-label="Refresh now">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.46-3.54"/><path d="M13 3.2V6h-2.8"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="conv-label" id="conv-title">—</span>
+        <span class="model-chip hidden" id="header-model"></span>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Views" id="tablist">
+        <button type="button" role="tab" class="tab active" data-tab="overview" aria-selected="true" id="tab-btn-overview">总览</button>
+        <button type="button" role="tab" class="tab" data-tab="context" aria-selected="false" tabindex="-1" id="tab-btn-context">上下文</button>
+        <button type="button" role="tab" class="tab" data-tab="turns" aria-selected="false" tabindex="-1" id="tab-btn-turns">轮次<span class="tab-count" id="tab-count-turns"></span></button>
+        <button type="button" role="tab" class="tab" data-tab="raw" aria-selected="false" tabindex="-1" id="tab-btn-raw">原始</button>
+      </nav>
+    </header>
+
+    <main class="main" id="main">
+      <!-- Overview -->
+      <section class="panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+        <div class="section">
+          <div class="section-head">
+            <span class="section-title" id="lbl-quota-section">账户额度</span>
+            <span class="badge badge-exact" id="lbl-quota-badge">Exact</span>
+            <span class="spacer"></span>
+            <span class="muted-xs" id="quota-updated">—</span>
+          </div>
+          <div id="quota-cards" class="stack-sm"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="section-title" id="lbl-ctx-section">当前会话上下文</span>
+            <span class="badge badge-mixed" id="lbl-ctx-badge">Exact 总量 / ~Est. 拆分</span>
+          </div>
+          <div id="overview-context"></div>
+        </div>
+      </section>
+
+      <!-- Context Detail -->
+      <section class="panel" id="panel-context" role="tabpanel" aria-labelledby="tab-btn-context">
+        <div class="section">
+          <div class="section-head">
+            <span class="section-title" id="lbl-window-limit">窗口上限</span>
+            <span class="spacer"></span>
+            <span class="muted-xs" id="window-source-note"></span>
+          </div>
+          <div class="seg-group" id="limit-selector" role="group" aria-label="Context window limit">
+            <button type="button" class="seg-btn active" data-limit="auto">Auto</button>
+            <button type="button" class="seg-btn" data-limit="200000">200K</button>
+            <button type="button" class="seg-btn" data-limit="500000">500K</button>
+            <button type="button" class="seg-btn" data-limit="512000">512K</button>
+            <button type="button" class="seg-btn" data-limit="1000000">1M</button>
+            <button type="button" class="seg-btn" data-limit="2000000">2M</button>
+          </div>
+        </div>
+        <div id="context-detail"></div>
+      </section>
+
+      <!-- Turns -->
+      <section class="panel" id="panel-turns" role="tabpanel" aria-labelledby="tab-btn-turns">
+        <div id="turns-panel"></div>
+      </section>
+
+      <!-- Raw -->
+      <section class="panel" id="panel-raw" role="tabpanel" aria-labelledby="tab-btn-raw">
+        <div class="raw-toolbar">
+          <div class="seg-group sm" role="group" aria-label="Raw format">
+            <button type="button" class="seg-btn active" data-raw="ascii" id="raw-btn-ascii">ASCII 快照</button>
+            <button type="button" class="seg-btn" data-raw="json" id="raw-btn-json">JSON</button>
+            <button type="button" class="seg-btn" data-raw="quota" id="raw-btn-quota">Quota RPC</button>
+          </div>
+          <span class="spacer"></span>
+          <button type="button" class="ghost-btn" id="btn-copy-raw">复制</button>
+        </div>
+        <pre class="code-box" id="raw-content" tabindex="0"></pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <label class="conv-picker-wrap" title="Switch inspected conversation">
+        <select id="conv-select" class="conv-select" aria-label="Conversation">
+          <option value="current">当前会话</option>
+        </select>
+      </label>
+      <span class="spacer"></span>
+      <span class="footer-note" id="footer-status">—</span>
+    </footer>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "usage-monitor",
+  "displayName": "Usage & Context",
+  "version": "1.0.0",
+  "description": "Claude Code style composer context ring & popover showing live session context remaining and account quota (5h / weekly), plus an auxiliary side-pane dashboard and /usage-status skill.",
+  "author": {
+    "name": "magehc02",
+    "url": "https://github.com/magehc02"
+  },
+  "homepage": "https://github.com/magehc02/agy-usage-monitor",
+  "repository": "https://github.com/magehc02/agy-usage-monitor",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "查看当前账户额度和这个会话的上下文占用",
+    "分析当前会话中哪些步骤占用了最多上下文 token",
+    "/usage-status"
+  ]
+}

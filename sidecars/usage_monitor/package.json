@@ -1,0 +1,6 @@
+{
+  "name": "usage_monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Antigravity live quota and session context monitor sidecar"
+}
