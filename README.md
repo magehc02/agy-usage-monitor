@@ -13,7 +13,7 @@
   <a href="https://github.com/magehc02/agy-usage-monitor/releases/latest"><img alt="Release" src="https://img.shields.io/badge/release-v1.0.0-10B981" /></a>
   <img alt="Dependencies" src="https://img.shields.io/badge/npm%20dependencies-0-3B82F6" />
   <img alt="Node" src="https://img.shields.io/badge/Node.js-22%2B-339933" />
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-6366F1" /></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MITNC--1.0-6366F1" /></a>
 </p>
 
 ---
@@ -125,7 +125,7 @@ git clone https://github.com/magehc02/agy-usage-monitor.git ~/.gemini/config/plu
 usage-monitor/
 ├── plugin.json                         # 插件清单与元信息
 ├── README.md                           # 使用说明
-├── LICENSE                             # MIT 协议
+├── LICENSE                             # MIT + NO CLAUDE (MITNC-1.0) 协议
 ├── assets/
 │   └── logo.svg                        # 插件图标
 ├── lib/
@@ -149,4 +149,6 @@ usage-monitor/
 
 ## License
 
-[MIT](LICENSE) © 2026 [magehc02](https://github.com/magehc02)
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (`LicenseRef-MITNC-1.0`, source-available) © 2026 [magehc02](https://github.com/magehc02)
+
+> 本仓库采用源自 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 **MITNC-1.0** 协议（源码可用协议，非 OSI 认证开源协议）：对除 Anthropic / Claude 及其关联方以外的个人与组织授予类 MIT 的使用、修改与分发权限。
